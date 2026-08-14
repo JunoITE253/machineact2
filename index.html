@@ -1,1 +1,55 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity 2 - Search for a Value</title>
+</head>
+<body>
+
+    <h1>Activity 2: Search for a Value</h1>
+
+    <label>Enter numbers separated by commas:</label>
+    <input type="text" id="numbers" placeholder="Example: 10, 20, 30, 40, 50">
+    <br><br>
+
+    <label>Enter value to search:</label>
+    <input type="number" id="search">
+    <br><br>
+
+    <button onclick="searchValue()">Search</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+
+    <script>
+
+        function searchValue() {
+
+            let input = document.getElementById("numbers").value;
+            let array = input.split(",").map(Number);
+
+            let search = Number(document.getElementById("search").value);
+
+            let found = false;
+            let result = "";
+
+            for (let i = 0; i < array.length; i++) {
+
+                if (array[i] === search) {
+                    result += "Value " + array[i] + " found at index " + i + "<br>";
+                    found = true;
+                }
+
+            }
+
+            if (found == false) {
+                result = "Value " + search + " was not found in the array.";
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+
+    </script>
+
+</body>
+</html>
